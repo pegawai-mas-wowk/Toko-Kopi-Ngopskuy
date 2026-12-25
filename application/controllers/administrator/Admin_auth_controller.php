@@ -12,7 +12,7 @@ class Admin_auth_controller extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Delphi Pet Shop';
+        $data['title'] = 'Toko Kopi Ngopskuy';
 
         $this->form_validation->set_rules('inputUsername', 'Username', 'required');
         $this->form_validation->set_rules('inputPassword', 'Password', 'required');
@@ -28,12 +28,14 @@ class Admin_auth_controller extends CI_Controller
         $username = $this->input->post('inputUsername');
         $password = $this->input->post('inputPassword');
         $check = $this->Administrator_model->check_login($username, md5($password));
+        
         if ($check) {
             // jika ada
             $session_data = array(
                 'id'         => $check['id_admin'],
                 'username'   => $check['username'],
-                'full_name'  => $check['full_name'],
+                'fullname'  => $check['fullname'],
+                'password'  => $check['password'],
                 'admin_login' => TRUE
             );
             $this->session->set_userdata($session_data);
@@ -57,7 +59,7 @@ class Admin_auth_controller extends CI_Controller
 
     public function logout()
     {
-        $session_data = array('id', 'username', 'full_name', 'admin_login');
+        $session_data = array('id', 'username', 'fullname', 'admin_login');
         $this->session->unset_userdata($session_data);
         redirect('admin/login');
     }

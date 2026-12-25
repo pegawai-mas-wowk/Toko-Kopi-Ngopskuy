@@ -1,5 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+<style>
+  body.login-page {
+    background-color: #3E2723 !important;
+  }
+  .login-logo a {
+    color: #C8A24A !important;
+  }
+  .login-card-body {
+    border-top: 5px solid #C8A24A;
+    border-radius: 6px;
+  }
+  .btn-primary {
+    background-color: #C8A24A !important;
+    border-color: #C8A24A !important;
+    color: #2B1B17 !important;
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background-color: #b38e3a !important;
+    border-color: #b38e3a !important;
+    color: #ffffff !important;
+  }
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +40,7 @@
 <body class="hold-transition login-page">
 <div class="login-box">
   <div class="login-logo">
-    <a href="index2.html"><b>Admin</b>LTE</a>
+    <a href="index2.html"><b>Toko Kopi Ngopskuy By:Admin</b>LTE</a>
   </div>
   <!-- /.login-logo -->
   <div class="card">

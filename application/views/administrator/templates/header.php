@@ -4,6 +4,145 @@ This is a starter template page. Use this page to start your new project from
 scratch. This page gets rid of all links and provides the needed markup only.
 -->
 <html lang="en">
+<style>
+  /* 1. SIDEBAR: Coklat Tua (#3E2723) */
+  aside.main-sidebar,
+  .main-sidebar,
+  .sidebar {
+    background-color: #3E2723 !important;
+  }
+
+  /* Logo / Brand di kiri atas */
+  .main-sidebar .brand-link,
+  .main-sidebar .brand-link span {
+    background-color: #2B1B17 !important;
+    color: #C8A24A !important;
+    border-bottom: 1px solid #C8A24A !important;
+  }
+
+  /* Teks & ikon menu sidebar normal */
+  .main-sidebar .nav-sidebar .nav-link,
+  .main-sidebar .nav-sidebar .nav-link p,
+  .main-sidebar .nav-sidebar .nav-link i,
+  .main-sidebar .nav-sidebar .nav-link span,
+  .main-sidebar .user-panel a,
+  .main-sidebar .user-panel .info a {
+    color: #F5EFE6 !important;
+  }
+
+  /* Judul grup menu di sidebar */
+  .main-sidebar .nav-header {
+    color: #C8A24A !important;
+    font-weight: bold !important;
+  }
+
+  /* Menu utama yang sedang AKTIF (#C8A24A dengan teks gelap #2B1B17) */
+  .main-sidebar .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: #C8A24A !important;
+    border-radius: 5px;
+  }
+  .main-sidebar .nav-sidebar > .nav-item > .nav-link.active p,
+  .main-sidebar .nav-sidebar > .nav-item > .nav-link.active i,
+  .main-sidebar .nav-sidebar > .nav-item > .nav-link.active span {
+    color: #2B1B17 !important;
+    font-weight: 700 !important;
+  }
+
+  /* --- PERBAIKAN SUBMENU (ISI DI DALAM MASTER: Kategori & Kota) --- */
+  /* Normal: transparan, teks putih krem (bukan blok penuh kuning) */
+  .main-sidebar .nav-treeview .nav-link,
+  .main-sidebar .nav-treeview .nav-link.active {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 5px;
+    margin-top: 2px;
+  }
+  .main-sidebar .nav-treeview .nav-link p,
+  .main-sidebar .nav-treeview .nav-link.active p {
+    color: #F5EFE6 !important;
+    font-weight: 400 !important;
+  }
+
+  /* Hover submenu: coklat muda (#C8A24A versi transparan lembut) */
+  .main-sidebar .nav-treeview .nav-link:hover,
+  .main-sidebar .nav-treeview .nav-link.active:hover {
+    background-color: rgba(200, 162, 74, 0.35) !important;
+  }
+  .main-sidebar .nav-treeview .nav-link:hover p,
+  .main-sidebar .nav-treeview .nav-link.active:hover p {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+  }
+
+  /* Ikon bulat submenu jadi seperti DONAT (tengah bolong) */
+  .main-sidebar .nav-treeview .nav-link i.fa-circle,
+  .main-sidebar .nav-treeview .nav-link.active i.fa-circle {
+    font-weight: 400 !important; /* Memaksa FontAwesome pakai versi outline/bolong */
+    color: #F5EFE6 !important;
+  }
+  .main-sidebar .nav-treeview .nav-link:hover i.fa-circle {
+    color: #C8A24A !important;
+  }
+
+  /* Hover menu utama lainnya */
+  .main-sidebar .nav-sidebar > .nav-item > .nav-link:not(.active):hover {
+    background-color: rgba(200, 162, 74, 0.25) !important;
+    border-radius: 5px;
+  }
+
+  /* 2. NAVBAR ATAS */
+  nav.main-header.navbar,
+  .main-header.navbar {
+    background-color: #3E2723 !important;
+    border-bottom: 3px solid #C8A24A !important;
+  }
+  .main-header.navbar .nav-link,
+  .main-header.navbar .nav-link i,
+  .main-header.navbar .navbar-brand {
+    color: #F5EFE6 !important;
+  }
+  .main-header.navbar .nav-link:hover,
+  .main-header.navbar .nav-link:hover i {
+    color: #C8A24A !important;
+  }
+
+  /* 3. TOMBOL UTAMA (.btn-primary) */
+  .btn-primary {
+    background-color: #C8A24A !important;
+    border-color: #C8A24A !important;
+    color: #2B1B17 !important;
+    font-weight: 600 !important;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus,
+  .btn-primary:active {
+    background-color: #b38e3a !important;
+    border-color: #b38e3a !important;
+    color: #FFFFFF !important;
+  }
+
+  /* 4. TOMBOL SECONDARY (.btn-secondary) */
+  .btn-secondary {
+    background-color: #3E2723 !important;
+    border-color: #3E2723 !important;
+    color: #F5EFE6 !important;
+  }
+
+  /* 5. CARD & PAGINATION */
+  .card-primary.card-outline {
+    border-top: 3px solid #C8A24A !important;
+  }
+  .card-primary:not(.card-outline) > .card-header {
+    background-color: #3E2723 !important;
+    color: #C8A24A !important;
+  }
+  .page-item.active .page-link {
+    background-color: #C8A24A !important;
+    border-color: #C8A24A !important;
+    color: #2B1B17 !important;
+    font-weight: bold;
+  }
+</style>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
