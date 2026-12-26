@@ -11,9 +11,9 @@
 
   .nk-card { background: #fff; border: 0; border-radius: 1.2rem; overflow: hidden; height: 100%; box-shadow: 0 6px 18px rgba(74,47,30,.08); transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; }
   .nk-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(74,47,30,.16); }
-  .nk-card-top { background: linear-gradient(135deg, var(--nk-milk), #E9D6B4); height: 150px; display: grid; place-items: center; position: relative; }
-  .nk-card-top i { font-size: 3.6rem; color: var(--nk-roast); }
-  .nk-cat { position: absolute; top: 12px; left: 12px; background: var(--nk-espresso); color: var(--nk-gold); font-size: .7rem; letter-spacing: .5px; padding: .25rem .8rem; border-radius: 50rem; }
+  .nk-card-top { background: linear-gradient(135deg, var(--nk-milk), #E9D6B4); height: 150px; display:flex; align-items: center; position: relative; justify-content: center; overflow: hidden; }
+  .nk-card-top img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nk-cat { position: absolute; top: 12px; left: 12px; z-index: 2;  background: var(--nk-espresso); color: var(--nk-gold); font-size: .7rem; letter-spacing: .5px; padding: .25rem .8rem; border-radius: 50rem; }
   .nk-card-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
   .nk-card-body h5 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: .3rem; }
   .nk-desc { color: #7a6552; font-size: .85rem; flex: 1; }
@@ -81,9 +81,17 @@
         ?>
           <div class="col-6 col-md-4 col-lg-3">
             <div class="nk-card">
+                <?php
+                  $gambar = isset($gambar_model) ? $gambar_model->get_by_produk_id($id) : [];
+                  $foto   = !empty($gambar[0]['nama_gambar']) ? $gambar[0]['nama_gambar'] : '';
+                ?>
               <div class="nk-card-top">
                 <span class="nk-cat"><?= htmlspecialchars($kat) ?></span>
-                <i class="bi bi-cup-hot"></i>
+                <?php if ($foto) : ?>
+                  <img src="<?= base_url('uploads/produk/' . $foto) ?>" alt="<?= htmlspecialchars($nama) ?>" class="nk-card-img">
+                <?php else : ?>
+                  <i class="bi bi-cup-hot"></i>
+                <?php endif; ?>
               </div>
               <div class="nk-card-body">
                 <h5><?= htmlspecialchars($nama) ?></h5>
